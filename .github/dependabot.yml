@@ -1,4 +1,6 @@
-# Weekly update PRs for Go modules and for the GitHub Actions the workflows use.
+# Monthly update PRs for Go modules and for the GitHub Actions the workflows use.
+# Security updates are separate: Dependabot opens those as soon as an advisory
+# lands, whatever the schedule, so a critical CVE is patched out of cycle.
 # Actions are pinned to commit SHAs; Dependabot bumps the SHA and its version
 # comment together.
 version: 2
@@ -6,7 +8,7 @@ updates:
   - package-ecosystem: gomod
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
       go-modules:
         patterns: ["*"]
@@ -14,7 +16,7 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
       actions:
         patterns: ["*"]
