@@ -11,6 +11,10 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # Weekly: new advisories land without any push. On the schedule only the
+  # security job (gosec + govulncheck) runs; test and lint are skipped.
+  schedule:
+    - cron: "23 6 * * 1"
 
 permissions:
   contents: read
@@ -52,7 +56,7 @@ jobs:
   test:
     name: Test (${{ matrix.os }})
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.code == 'true' && github.event_name != 'schedule'
     strategy:
       fail-fast: false
       matrix:
@@ -72,7 +76,7 @@ jobs:
   lint:
     name: Lint
     needs: changes
-    if: needs.changes.outputs.code == 'true'
+    if: needs.changes.outputs.code == 'true' && github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
