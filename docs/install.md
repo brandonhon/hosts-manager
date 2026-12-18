@@ -88,7 +88,7 @@ editor, need an Administrator terminal every time.
 
 ## From source
 
-With Go 1.24 or newer:
+With Go 1.25 or newer:
 
 ```bash
 git clone https://github.com/brandonhon/hosts-manager.git

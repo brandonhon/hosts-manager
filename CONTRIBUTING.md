@@ -5,7 +5,7 @@ fix, open an issue first so the approach can be agreed before you write it.
 
 ## Setup
 
-You need Go 1.24+, Git and Make.
+You need Go 1.25+, Git and Make.
 
 ```bash
 git clone https://github.com/brandonhon/hosts-manager.git
